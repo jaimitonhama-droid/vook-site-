@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vook — Sua livraria digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#top" class="logo">
+      <span class="logo-icon">📖</span>
+      <span class="logo-text">Vook</span>
+    </a>
+
+    <div class="search-wrap">
+      <input type="search" id="search" placeholder="Pesquisar ebooks..." />
+    </div>
+
+    <nav class="nav-links">
+      <a href="#top">Início</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="open-cart" aria-label="Abrir carrinho">
+        <span>🛒</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <a href="#top" class="brand-badge" aria-label="Vook">V</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="pill">A sua livraria digital independente</span>
+      <h1>Histórias que habitam a alma.</h1>
+      <p>Descubra um refúgio literário curado com cuidado. E-books selecionados para mentes inquietas e corações sonhadores, disponíveis em qualquer lugar.</p>
+      <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+    </div>
+  </section>
+
+  <main class="container" id="catalogo">
+    <div class="section-head">
+      <h2 id="section-title">Destaques</h2>
+      <p id="section-subtitle">Nossas leituras recomendadas para esta estação.</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <h3>Nenhum livro encontrado</h3>
+      <p>Tente buscar por outro título, autor ou categoria.</p>
+      <button class="btn btn-outline" id="clear-search">Ver todos os livros</button>
+    </div>
+  </main>
+
+  <section class="about" id="sobre">
+    <div class="container about-inner">
+      <h2>Sobre a Vook</h2>
+      <p>A Vook é uma livraria digital independente para quem ainda acredita que um bom livro muda o dia. Cada título é escolhido a dedo — nada de listas infinitas, só leituras que valem o seu tempo.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p class="footer-brand">Vook</p>
+    <p class="footer-tag">Onde as páginas ganham vida.</p>
+    <p class="footer-copy">&copy; <span id="year"></span> Vook. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Product modal -->
+  <div class="modal" id="product-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close aria-label="Fechar">&times;</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="drawer" id="cart-drawer" hidden>
+    <div class="drawer-backdrop" data-close-cart></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Carrinho">
+      <header class="drawer-header">
+        <h3>Seu Carrinho</h3>
+        <button class="drawer-close" data-close-cart aria-label="Fechar">&times;</button>
+      </header>
+      <div class="drawer-body" id="cart-body"></div>
+      <footer class="drawer-footer" id="cart-footer" hidden>
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cart-total">R$ 0,00</strong>
+        </div>
+        <button class="btn btn-primary btn-block" id="checkout-btn">Finalizar compra</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
